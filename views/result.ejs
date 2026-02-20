@@ -1,0 +1,42 @@
+<%- include('./base/header.ejs') %>
+
+<div class="alert alert-primary w-50 mx-auto" role="alert">
+    <h3 class="text-dark text-center">Search Query : <%= searchQuery %></h3>
+</div>
+
+<div class="container">
+    <table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">City</th>
+            <th scope="col">Contact</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <% if (students.length > 0) { %>
+            <% students.forEach(student => { %>
+                 <tr>
+            <th scope="row">1</th>
+            <td><%= student.name %></td>
+            <td><%= student.email %></td>
+            <td><%= student.city %></td>
+            <td><%= student.contact %></td>
+        </tr>
+                <% }) %>
+       
+        <% } else { %>
+        <p>No matching students found.</p>
+    <% } %>
+    </tbody>
+
+</div>
+
+
+    
+    <a href="/">Back to Search</a>
+
+<%- include('./base/footer.ejs') %>
